@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "qPFi/5f9fUY=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\farer\\simple-website\\SimpleApi\\SimpleApi.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\farer\\.nuget\\packages\\microsoft.aspnetcore.openapi\\9.0.10\\microsoft.aspnetcore.openapi.9.0.10.nupkg.sha512",
+    "C:\\Users\\farer\\.nuget\\packages\\microsoft.openapi\\1.6.17\\microsoft.openapi.1.6.17.nupkg.sha512"
+  ],
+  "logs": []
+}
