@@ -1,3 +1,6 @@
+using System.Net;
+using System.Security.Cryptography.X509Certificates;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -41,6 +44,35 @@ app.MapGet("/api", () =>
         $"Hey, this was received from [{System.Net.Dns.GetHostName()}]!"
     );
     return Results.Ok(response);
+});
+
+bool ftpisLive = app.Configuration.GetValue<bool>("Ftp:IsLive");
+string ftpServer = app.Configuration.GetValue<string>("Ftp:Server") ?? "localhost";
+
+app.MapGet("/api/download", async () =>
+{
+    if (ftpisLive)
+    {
+        var ftpRequest = (FtpWebRequest)WebRequest.Create($"ftp://{ftpServer}/test_file.txt");
+        ftpRequest.Credentials = new NetworkCredential("vsftpd", "password");
+        ftpRequest.Method = WebRequestMethods.Ftp.DownloadFile;
+        ftpRequest.KeepAlive = false;
+
+        ftpRequest.EnableSsl = true;
+        var cert = X509Certificate.CreateFromCertFile("/home/farer/farer_site.pfx");
+        ftpRequest.ClientCertificates.Add(cert);
+
+        var resp = await ftpRequest.GetResponseAsync();
+        var ftpStream = resp.GetResponseStream();
+
+        return ftpStream != null
+            ? Results.File(ftpStream, "application/octet-stream", "ftp_file.txt")
+            : Results.NotFound();
+    }
+    else
+    {
+        return Results.NotFound();
+    }
 });
 
 app.Run();
